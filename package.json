@@ -1,0 +1,23 @@
+{
+    "name": "portable-static-app",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Single-EXE local web server that serves embedded HTML/JS/CSS app",
+    "bin": {
+        "portable-static-app": "server.js"
+    },
+    "scripts": {
+        "dev": "node server.js",
+        "build:win": "pkg . --targets node18-win-x64 --compress Brotli --output MyApp.exe",
+        "build:all": "pkg . --targets node18-win-x64,node18-linux-x64,node18-macos-x64 --compress Brotli --output MyApp",
+        "start": "node server.js"
+    },
+    "devDependencies": {
+        "pkg": "^5.8.1"
+    },
+    
+    "main": "server.js",
+    "keywords": [],
+    "author": "",
+    "license": "ISC"
+}
